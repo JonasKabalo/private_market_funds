@@ -16,31 +16,31 @@ Once connected, run these SQL commands:
 
 ```sql
 -- Create the user with password
-CREATE USER jonas WITH PASSWORD 'azerty00';
+CREATE USER john WITH PASSWORD 'azerty00';
 
--- Create the database with jonas as owner
-CREATE DATABASE private_market_funds OWNER jonas;
+-- Create the database with john as owner
+CREATE DATABASE private_market_funds OWNER john;
 
 -- Connect to the new database
 \c private_market_funds
 
 -- Grant all privileges on the database
-GRANT ALL PRIVILEGES ON DATABASE private_market_funds TO jonas;
+GRANT ALL PRIVILEGES ON DATABASE private_market_funds TO john;
 
 -- Grant usage and create on schema public
-GRANT ALL ON SCHEMA public TO jonas;
-GRANT CREATE ON SCHEMA public TO jonas;
+GRANT ALL ON SCHEMA public TO john;
+GRANT CREATE ON SCHEMA public TO john;
 
--- Make jonas the owner of the public schema
-ALTER SCHEMA public OWNER TO jonas;
+-- Make john the owner of the public schema
+ALTER SCHEMA public OWNER TO john;
 
 -- Grant all privileges on all existing tables and sequences
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO jonas;
-GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO jonas;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO john;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO john;
 
 -- Set default privileges for future tables and sequences
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO jonas;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO jonas;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO john;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO john;
 
 -- Exit PostgreSQL
 \q
@@ -53,7 +53,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO jonas;
 Verify your connection string works:
 
 ```bash
-psql postgresql://jonas:azerty00@localhost:5432/private_market_funds
+psql postgresql://john:azerty00@localhost:5432/private_market_funds
 ```
 
 If successful, you'll see:
@@ -70,10 +70,10 @@ private_market_funds=>
 psql -U postgres
 
 # Connect to specific database with user
-psql -U jonas -d private_market_funds
+psql -U john -d private_market_funds
 
 # Connect using connection string
-psql postgresql://jonas:azerty00@localhost:5432/private_market_funds
+psql postgresql://john:azerty00@localhost:5432/private_market_funds
 
 # List all databases
 psql -U postgres -c "\l"
@@ -85,7 +85,7 @@ psql -U postgres -c "\du"
 psql -U postgres -c "DROP DATABASE private_market_funds;"
 
 # Drop user (if needed)
-psql -U postgres -c "DROP USER jonas;"
+psql -U postgres -c "DROP USER john;"
 ```
 
 ---
@@ -96,23 +96,23 @@ Copy and paste this entire block after connecting as postgres:
 
 ```sql
 -- Create user
-CREATE USER jonas WITH PASSWORD 'azerty00';
+CREATE USER john WITH PASSWORD 'azerty00';
 
 -- Create database
-CREATE DATABASE private_market_funds OWNER jonas;
+CREATE DATABASE private_market_funds OWNER john;
 
 -- Connect to database
 \c private_market_funds
 
 -- Grant all privileges
-GRANT ALL PRIVILEGES ON DATABASE private_market_funds TO jonas;
-GRANT ALL ON SCHEMA public TO jonas;
-GRANT CREATE ON SCHEMA public TO jonas;
-ALTER SCHEMA public OWNER TO jonas;
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO jonas;
-GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO jonas;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO jonas;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO jonas;
+GRANT ALL PRIVILEGES ON DATABASE private_market_funds TO john;
+GRANT ALL ON SCHEMA public TO john;
+GRANT CREATE ON SCHEMA public TO john;
+ALTER SCHEMA public OWNER TO john;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO john;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO john;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO john;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO john;
 
 -- Exit
 \q
@@ -124,16 +124,16 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO jonas;
 
 **If user already exists:**
 ```sql
-DROP USER jonas;
+DROP USER john;
 -- Then recreate
-CREATE USER jonas WITH PASSWORD 'azerty00';
+CREATE USER john WITH PASSWORD 'azerty00';
 ```
 
 **If database already exists:**
 ```sql
 DROP DATABASE private_market_funds;
 -- Then recreate
-CREATE DATABASE private_market_funds OWNER jonas;
+CREATE DATABASE private_market_funds OWNER john;
 ```
 
 **If you get "permission denied" errors:**
@@ -142,9 +142,9 @@ CREATE DATABASE private_market_funds OWNER jonas;
 psql -U postgres -d private_market_funds
 
 -- Re-run all GRANT commands
-ALTER SCHEMA public OWNER TO jonas;
-GRANT ALL ON SCHEMA public TO jonas;
-GRANT CREATE ON SCHEMA public TO jonas;
+ALTER SCHEMA public OWNER TO john;
+GRANT ALL ON SCHEMA public TO john;
+GRANT CREATE ON SCHEMA public TO john;
 ```
 
 ---
@@ -156,11 +156,11 @@ After setup, use these in your API:
 ```env
 NODE_ENV=development
 PORT=3001
-DATABASE_URL=postgresql://jonas:azerty00@localhost:5432/private_market_funds
+DATABASE_URL=postgresql://john:azerty00@localhost:5432/private_market_funds
 
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
-POSTGRES_USER=jonas
+POSTGRES_USER=john
 POSTGRES_PASSWORD=azerty00
 POSTGRES_DB=private_market_funds
 ```
@@ -169,7 +169,7 @@ POSTGRES_DB=private_market_funds
 
 ## Summary
 
-✅ User created: `jonas`  
+✅ User created: `john`  
 ✅ Password: `azerty00`  
 ✅ Database created: `private_market_funds`  
 ✅ Full permissions granted  
