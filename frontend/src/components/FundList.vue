@@ -50,51 +50,64 @@
         <div class="flex justify-between items-start mb-2">
           <h3 class="text-lg font-semibold text-gray-900 truncate">{{ fund.name }}</h3>
           <span
-            v-if="fund.fund_type"
-            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-100 text-primary-800"
+            :class="getStatusBadgeClass(fund.status)"
+            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
           >
-            {{ fund.fund_type }}
+            {{ fund.status }}
           </span>
         </div>
 
-        <p v-if="fund.description" class="text-gray-600 text-sm mb-3 line-clamp-2">
-          {{ fund.description }}
-        </p>
-
         <div class="space-y-2">
-          <div v-if="fund.manager" class="flex items-center text-sm">
-            <span class="text-gray-500">Manager:</span>
-            <span class="ml-1 font-medium">{{ fund.manager }}</span>
+          <div class="flex items-center text-sm">
+            <span class="text-gray-500">Vintage Year:</span>
+            <span class="ml-1 font-medium">{{ fund.vintage_year }}</span>
           </div>
 
-          <div v-if="fund.target_amount" class="flex items-center text-sm">
-            <span class="text-gray-500">Target:</span>
-            <span class="ml-1 font-medium">{{ formatCurrency(fund.target_amount) }}</span>
+          <div class="flex items-center text-sm">
+            <span class="text-gray-500">Target Size:</span>
+            <span class="ml-1 font-medium">{{ formatCurrency(fund.target_size_usd) }}</span>
           </div>
 
-          <div v-if="fund.current_amount !== undefined" class="flex items-center text-sm">
-            <span class="text-gray-500">Current:</span>
-            <span class="ml-1 font-medium">{{ formatCurrency(fund.current_amount) }}</span>
+          <div v-if="fund.created_at" class="flex items-center text-sm">
+            <span class="text-gray-500">Created:</span>
+            <span class="ml-1 font-medium">{{ formatDate(fund.created_at) }}</span>
           </div>
 
-          <div v-if="fund.inception_date" class="flex items-center text-sm">
-            <span class="text-gray-500">Inception:</span>
-            <span class="ml-1 font-medium">{{ formatDate(fund.inception_date) }}</span>
+          <div class="flex items-center text-sm">
+            <span class="text-gray-500">ID:</span>
+            <span class="ml-1 font-mono text-xs text-gray-600">{{ fund.id?.slice(0, 8) }}...</span>
+            <button
+              @click="copyToClipboard(fund.id || '')"
+              class="ml-1 p-1 text-gray-400 hover:text-gray-600 transition-colors"
+              title="Copy full ID to clipboard"
+            >
+              <svg class="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </button>
           </div>
         </div>
 
-        <!-- Progress Bar -->
-        <div v-if="fund.target_amount && fund.current_amount !== undefined" class="mt-3">
-          <div class="flex justify-between text-xs text-gray-500 mb-1">
-            <span>Progress</span>
-            <span>{{ Math.round((fund.current_amount / fund.target_amount) * 100) }}%</span>
-          </div>
-          <div class="w-full bg-gray-200 rounded-full h-2">
-            <div
-              class="bg-primary-600 h-2 rounded-full transition-all duration-300"
-              :style="{ width: `${Math.min((fund.current_amount / fund.target_amount) * 100, 100)}%` }"
-            ></div>
-          </div>
+        <!-- Action Buttons -->
+        <div class="mt-4 flex justify-end space-x-2">
+          <button
+            @click="editFund(fund)"
+            class="px-3 py-1 text-sm bg-blue-600 text-white rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors"
+          >
+            <svg class="h-3 w-3 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
+            Edit
+          </button>
+          <button
+            @click="deleteFund(fund)"
+            class="px-3 py-1 text-sm bg-red-600 text-white rounded-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
+          >
+            <svg class="h-3 w-3 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+            Delete
+          </button>
         </div>
       </div>
     </div>
@@ -104,6 +117,12 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import type { Fund } from '../types/fund';
+
+const emit = defineEmits<{
+  editFund: [fund: Fund];
+  deleteFund: [fund: Fund];
+  copySuccess: [];
+}>();
 
 const funds = ref<Fund[]>([]);
 const loading = ref(false);
@@ -126,6 +145,21 @@ const formatDate = (dateString: string): string => {
   });
 };
 
+const getStatusBadgeClass = (status: string): string => {
+  const baseClasses = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium';
+  
+  switch (status) {
+    case 'Fundraising':
+      return 'bg-blue-100 text-blue-800';
+    case 'Investing':
+      return 'bg-green-100 text-green-800';
+    case 'Closed':
+      return 'bg-gray-100 text-gray-800';
+    default:
+      return 'bg-gray-100 text-gray-800';
+  }
+};
+
 const refreshFunds = async () => {
   loading.value = true;
   error.value = '';
@@ -140,8 +174,39 @@ const refreshFunds = async () => {
   }
 };
 
+const copyToClipboard = async (text: string) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    emit('copySuccess');
+  } catch (err) {
+    console.error('Failed to copy to clipboard:', err);
+  }
+};
+
+const editFund = (fund: Fund) => {
+  emit('editFund', fund);
+};
+
+const deleteFund = (fund: Fund) => {
+  emit('deleteFund', fund);
+};
+
+const removeFund = (fundId: string) => {
+  const index = funds.value.findIndex(f => f.id === fundId);
+  if (index !== -1) {
+    funds.value.splice(index, 1);
+  }
+};
+
 const addFund = (fund: Fund) => {
   funds.value.unshift(fund);
+};
+
+const updateFund = (updatedFund: Fund) => {
+  const index = funds.value.findIndex(f => f.id === updatedFund.id);
+  if (index !== -1) {
+    funds.value[index] = updatedFund;
+  }
 };
 
 onMounted(() => {
@@ -150,6 +215,8 @@ onMounted(() => {
 
 defineExpose({
   addFund,
+  updateFund,
+  removeFund,
   refreshFunds,
 });
 </script>
@@ -158,6 +225,7 @@ defineExpose({
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

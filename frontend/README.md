@@ -58,33 +58,61 @@ npm run preview
 
 ## Features Overview
 
+### Fund Lookup
+- **Search by ID**: Look up any fund by entering its UUID
+- **Real-time Validation**: UUID format validation with helpful error messages
+- **Fund Details Display**: Shows complete fund information when found
+- **Quick Actions**: Edit found funds directly from the lookup results
+- **Copy to Clipboard**: Copy fund IDs with a single click
+
 ### Fund Creation Form
 - **Name**: Required field for fund name
-- **Manager**: Optional fund manager name
-- **Fund Type**: Dropdown with predefined types (Growth, Value, Private Equity, etc.)
-- **Target Amount**: Optional target investment amount
-- **Inception Date**: Optional fund start date
-- **Description**: Optional fund description
+- **Vintage Year**: Required year the fund was established (1900 - current year + 10)
+- **Target Size USD**: Required target investment amount in USD
+- **Status**: Required status selection (Fundraising, Investing, or Closed)
+- **Real-time Validation**: Form validation with helpful error messages
 
 ### Fund List Display
-- **Card Layout**: Each fund displayed in an attractive card
-- **Fund Information**: Shows all fund details in a clean format
-- **Progress Bar**: Visual representation of fund progress (current vs target amount)
+- **Card Layout**: Each fund displayed in an attractive card with status badges
+- **Fund Information**: Shows name, vintage year, target size, creation date, and UUID
+- **Status Badges**: Color-coded status indicators (blue for Fundraising, green for Investing, gray for Closed)
+- **Copy Fund ID**: Click the copy icon next to any fund ID to copy the full UUID
+- **Edit Functionality**: Edit button on each card to modify fund details
 - **Responsive Grid**: Adapts to different screen sizes
-- **Real-time Updates**: Automatically updates when new funds are created
+- **Real-time Updates**: Automatically updates when funds are created or modified
+
+### Fund Editing
+- **Modal Interface**: Clean modal overlay for editing fund details
+- **Pre-populated Form**: All current fund values are loaded for editing
+- **Partial Updates**: Only sends changed fields to the API for efficiency
+- **Change Detection**: Submit button only enabled when changes are made
+- **Real-time Validation**: Same validation as creation form
+- **Success Feedback**: Visual confirmation when updates are successful
+
+### Fund Deletion
+- **Safe Deletion**: Confirmation modal with fund details display
+- **Type to Confirm**: User must type "DELETE" to confirm the action
+- **Complete Fund Info**: Shows all fund details before deletion
+- **Visual Warning**: Red warning icons and colors indicate destructive action
+- **Immediate UI Update**: Removes fund from list immediately after successful deletion
+- **Success Feedback**: Toast notification confirms successful deletion
 
 ### API Integration
-- **Status Indicator**: Shows whether the API is connected
-- **Error Handling**: User-friendly error messages
-- **Loading States**: Visual feedback during operations
+- **Status Indicator**: Shows whether the API is connected with color-coded indicator
+- **Error Handling**: User-friendly error messages for all operations
+- **Loading States**: Visual feedback during all operations (create, update, lookup)
 - **Auto-refresh**: Option to refresh fund data
+- **Toast Notifications**: Success messages for copy operations
 
 ## API Communication
 
 The frontend communicates with the backend API at `http://localhost:3001/api`:
 
 - `GET /api/funds` - Retrieve all funds
+- `GET /api/funds/:id` - Get a specific fund by UUID
 - `POST /api/funds` - Create a new fund
+- `PUT /api/funds/:id` - Update an existing fund
+- `DELETE /api/funds/:id` - Delete an existing fund
 
 ## Development
 
@@ -99,15 +127,18 @@ The application uses:
 ```
 src/
 ├── components/
-│   ├── FundForm.vue      # Form for creating new funds
-│   └── FundList.vue      # Display list of funds
+│   ├── FundForm.vue          # Form for creating new funds
+│   ├── FundList.vue          # Display list of funds with edit/copy/delete functionality
+│   ├── FundLookup.vue        # Search for funds by UUID
+│   ├── FundEditModal.vue     # Modal for editing existing funds
+│   └── FundDeleteModal.vue   # Confirmation modal for deleting funds
 ├── services/
-│   └── fundService.ts    # API communication layer
+│   └── fundService.ts      # API communication layer (CRUD operations)
 ├── types/
-│   └── fund.ts           # TypeScript interfaces
-├── App.vue               # Main application component
-├── main.ts               # Application entry point
-└── style.css             # Tailwind CSS imports
+│   └── fund.ts             # TypeScript interfaces
+├── App.vue                 # Main application component with state management
+├── main.ts                 # Application entry point
+└── style.css               # Tailwind CSS imports
 ```
 
 ## Customization

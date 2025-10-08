@@ -4,19 +4,29 @@ export const createTables = async (): Promise<void> => {
   const client = await pool.connect();
   
   try {
+    // Enable UUID extension
+    await client.query('CREATE EXTENSION IF NOT EXISTS "uuid-ossp";');
+    
     // Create funds table
     await client.query(`
       CREATE TABLE IF NOT EXISTS funds (
-        id SERIAL PRIMARY KEY,
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         name VARCHAR(255) NOT NULL,
-        description TEXT,
-        target_amount DECIMAL(15,2),
-        current_amount DECIMAL(15,2) DEFAULT 0,
-        fund_type VARCHAR(100),
-        manager VARCHAR(255),
-        inception_date DATE,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        vintage_year INTEGER NOT NULL,
+        target_size_usd DECIMAL(15,2) NOT NULL,
+        status VARCHAR(50) NOT NULL CHECK (status IN ('Fundraising', 'Investing', 'Closed')),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+    `);
+    
+    // Create investors table
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS investors (
+        id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+        name VARCHAR(255) NOT NULL,
+        investor_type VARCHAR(50) NOT NULL CHECK (investor_type IN ('Individual', 'Institution', 'Family Office')),
+        email VARCHAR(255) NOT NULL UNIQUE CHECK (email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
     `);
     

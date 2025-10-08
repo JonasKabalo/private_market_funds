@@ -5,9 +5,12 @@ A RESTful API for managing private market funds built with TypeScript, Express, 
 ## Features
 
 - **GET /api/funds** - Retrieve all funds
+- **GET /api/funds/:id** - Get a fund by ID
 - **POST /api/funds** - Create a new fund
+- **PUT /api/funds/:id** - Update a fund
+- **DELETE /api/funds/:id** - Delete a fund
 - TypeScript for type safety
-- PostgreSQL database integration
+- PostgreSQL database integration with UUID support
 - CORS enabled for frontend integration
 - Automatic database migration
 
@@ -81,19 +84,34 @@ Retrieve all funds.
   "success": true,
   "data": [
     {
-      "id": 1,
-      "name": "Tech Growth Fund",
-      "description": "Investment fund focused on technology companies",
-      "target_amount": 100000000.00,
-      "current_amount": 0.00,
-      "fund_type": "Growth",
-      "manager": "John Doe",
-      "inception_date": "2024-01-01T00:00:00.000Z",
-      "created_at": "2024-10-08T10:00:00.000Z",
-      "updated_at": "2024-10-08T10:00:00.000Z"
+      "id": "550e8400-e29b-41d4-a716-446655440000",
+      "name": "Tech Growth Fund I",
+      "vintage_year": 2024,
+      "target_size_usd": 100000000.00,
+      "status": "Fundraising",
+      "created_at": "2024-10-08T10:00:00.000Z"
     }
   ],
   "message": "Funds retrieved successfully"
+}
+```
+
+### GET /api/funds/:id
+Get a fund by its UUID.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "Tech Growth Fund I",
+    "vintage_year": 2024,
+    "target_size_usd": 100000000.00,
+    "status": "Fundraising",
+    "created_at": "2024-10-08T10:00:00.000Z"
+  },
+  "message": "Fund retrieved successfully"
 }
 ```
 
@@ -103,12 +121,10 @@ Create a new fund.
 **Request Body:**
 ```json
 {
-  "name": "Tech Growth Fund",
-  "description": "Investment fund focused on technology companies",
-  "target_amount": 100000000,
-  "fund_type": "Growth",
-  "manager": "John Doe",
-  "inception_date": "2024-01-01"
+  "name": "Tech Growth Fund I",
+  "vintage_year": 2024,
+  "target_size_usd": 100000000,
+  "status": "Fundraising"
 }
 ```
 
@@ -117,18 +133,58 @@ Create a new fund.
 {
   "success": true,
   "data": {
-    "id": 1,
-    "name": "Tech Growth Fund",
-    "description": "Investment fund focused on technology companies",
-    "target_amount": 100000000.00,
-    "current_amount": 0.00,
-    "fund_type": "Growth",
-    "manager": "John Doe",
-    "inception_date": "2024-01-01T00:00:00.000Z",
-    "created_at": "2024-10-08T10:00:00.000Z",
-    "updated_at": "2024-10-08T10:00:00.000Z"
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "Tech Growth Fund I",
+    "vintage_year": 2024,
+    "target_size_usd": 100000000.00,
+    "status": "Fundraising",
+    "created_at": "2024-10-08T10:00:00.000Z"
   },
   "message": "Fund created successfully"
+}
+```
+
+### PUT /api/funds/:id
+Update an existing fund.
+
+**Request Body (all fields optional):**
+```json
+{
+  "name": "Updated Fund Name",
+  "vintage_year": 2025,
+  "target_size_usd": 150000000,
+  "status": "Investing"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "Updated Fund Name",
+    "vintage_year": 2025,
+    "target_size_usd": 150000000.00,
+    "status": "Investing",
+    "created_at": "2024-10-08T10:00:00.000Z"
+  },
+  "message": "Fund updated successfully"
+}
+```
+
+### DELETE /api/funds/:id
+Delete an existing fund.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "550e8400-e29b-41d4-a716-446655440000",
+    "name": "Tech Growth Fund I"
+  },
+  "message": "Fund deleted successfully"
 }
 ```
 
@@ -137,15 +193,19 @@ Create a new fund.
 ### funds table
 ```sql
 CREATE TABLE funds (
-  id SERIAL PRIMARY KEY,
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   name VARCHAR(255) NOT NULL,
-  description TEXT,
-  target_amount DECIMAL(15,2),
-  current_amount DECIMAL(15,2) DEFAULT 0,
-  fund_type VARCHAR(100),
-  manager VARCHAR(255),
-  inception_date DATE,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  vintage_year INTEGER NOT NULL,
+  target_size_usd DECIMAL(15,2) NOT NULL,
+  status VARCHAR(50) NOT NULL CHECK (status IN ('Fundraising', 'Investing', 'Closed')),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 ```
+
+### Field Descriptions
+- **id**: Unique UUID identifier for the fund
+- **name**: Name of the fund
+- **vintage_year**: Year the fund was established (1900 - current year + 10)
+- **target_size_usd**: Target size of the fund in USD
+- **status**: Fund status (Fundraising, Investing, or Closed)
+- **created_at**: Timestamp when the fund was created

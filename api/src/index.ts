@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import fundRoutes from './routes/fundRoutes';
+import investorRoutes from './routes/investorRoutes';
 import { createTables } from './database/migrate';
 
 // Load environment variables
@@ -31,7 +32,8 @@ app.get('/health', (req, res) => {
 });
 
 // API routes
-app.use('/api', fundRoutes);
+app.use('/api/funds', fundRoutes);
+app.use('/api/investors', investorRoutes);
 
 // 404 handler
 app.use('*', (req, res) => {
@@ -62,8 +64,18 @@ const startServer = async () => {
     app.listen(PORT, () => {
       console.log(`🚀 Server is running on port ${PORT}`);
       console.log(`📚 API endpoints:`);
-      console.log(`   GET  http://localhost:${PORT}/api/funds`);
-      console.log(`   POST http://localhost:${PORT}/api/funds`);
+      console.log(`   Funds:`);
+      console.log(`   GET    http://localhost:${PORT}/api/funds`);
+      console.log(`   GET    http://localhost:${PORT}/api/funds/:id`);
+      console.log(`   POST   http://localhost:${PORT}/api/funds`);
+      console.log(`   PUT    http://localhost:${PORT}/api/funds/:id`);
+      console.log(`   DELETE http://localhost:${PORT}/api/funds/:id`);
+      console.log(`   Investors:`);
+      console.log(`   GET    http://localhost:${PORT}/api/investors`);
+      console.log(`   GET    http://localhost:${PORT}/api/investors/:id`);
+      console.log(`   POST   http://localhost:${PORT}/api/investors`);
+      console.log(`   PUT    http://localhost:${PORT}/api/investors/:id`);
+      console.log(`   DELETE http://localhost:${PORT}/api/investors/:id`);
       console.log(`💊 Health check: http://localhost:${PORT}/health`);
     });
   } catch (error) {

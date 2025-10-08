@@ -1,23 +1,24 @@
 export interface Fund {
-  id?: number;
+  id?: string; // UUID
   name: string;
-  description?: string;
-  target_amount?: number;
-  current_amount?: number;
-  fund_type?: string;
-  manager?: string;
-  inception_date?: string;
-  created_at?: string;
-  updated_at?: string;
+  vintage_year: number;
+  target_size_usd: number;
+  status: 'Fundraising' | 'Investing' | 'Closed';
+  created_at?: string; // ISO date string
 }
 
 export interface CreateFundRequest {
   name: string;
-  description?: string;
-  target_amount?: number;
-  fund_type?: string;
-  manager?: string;
-  inception_date?: string;
+  vintage_year: number;
+  target_size_usd: number;
+  status: 'Fundraising' | 'Investing' | 'Closed';
+}
+
+export interface UpdateFundRequest {
+  name?: string;
+  vintage_year?: number;
+  target_size_usd?: number;
+  status?: 'Fundraising' | 'Investing' | 'Closed';
 }
 
 export interface ApiResponse<T> {
