@@ -81,6 +81,12 @@
       <div v-if="activeTab === 'investors'" class="space-y-8">
         <!-- Investor Form -->
         <InvestorForm @investor-created="handleInvestorCreated" />
+
+        <!-- Investor Lookup -->
+        <InvestorLookup 
+          @edit-investor="handleEditInvestor"
+          @copy-success="showCopySuccess"
+        />
         
         <!-- Investor List -->
         <InvestorList 
@@ -165,10 +171,11 @@ import FundEditModal from './components/FundEditModal.vue';
 import FundDeleteModal from './components/FundDeleteModal.vue';
 import InvestorForm from './components/InvestorForm.vue';
 import InvestorList from './components/InvestorList.vue';
+import InvestorLookup from './components/InvestorLookup.vue';
 import InvestorEditModal from './components/InvestorEditModal.vue';
 import InvestorDeleteModal from './components/InvestorDeleteModal.vue';
 import type { Fund } from './types/fund';
-import type { Investor } from './services/investorService';
+import type { Investor } from './types/investor';
 
 const fundListRef = ref<InstanceType<typeof FundList>>();
 const investorListRef = ref<InstanceType<typeof InvestorList>>();

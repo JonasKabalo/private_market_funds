@@ -1,9 +1,12 @@
 <template>
-  <form @submit.prevent="handleSubmit" class="space-y-6">
-    <div>
-      <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
-        Investor Name *
-      </label>
+  <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Add New Investor</h2>
+    
+    <form @submit.prevent="handleSubmit" class="space-y-6">
+      <div>
+        <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+          Investor Name *
+        </label>
       <input
         id="name"
         v-model="formData.name"
@@ -73,11 +76,13 @@
       <p class="text-sm text-green-600">{{ successMessage }}</p>
     </div>
   </form>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue';
-import { investorService, type CreateInvestorRequest } from '../services/investorService';
+import { investorService } from '../services/investorService';
+import type { CreateInvestorRequest } from '../types/investor';
 
 // Emits
 const emit = defineEmits<{

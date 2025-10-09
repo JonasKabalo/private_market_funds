@@ -38,12 +38,12 @@
 
         <!-- Target Size USD -->
         <div>
-          <label for="target_size_usd" class="block text-sm font-medium text-gray-700 mb-1">
-            Target Size (USD) *
+          <label for="target_size_gbp" class="block text-sm font-medium text-gray-700 mb-1">
+            Target Size (GBP) *
           </label>
           <input
-            id="target_size_usd"
-            v-model.number="form.target_size_usd"
+            id="target_size_gbp"
+            v-model.number="form.target_size_gbp"
             type="number"
             min="1"
             step="1"
@@ -81,7 +81,7 @@
       <div class="flex justify-end">
         <button
           type="submit"
-          :disabled="loading || !form.name || !form.vintage_year || !form.target_size_usd || !form.status"
+          :disabled="loading || !form.name || !form.vintage_year || !form.target_size_gbp || !form.status"
           class="px-6 py-2 bg-primary-600 text-white font-medium rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           <span v-if="loading">Creating...</span>
@@ -106,14 +106,14 @@ const error = ref('');
 const form = reactive<CreateFundRequest>({
   name: '',
   vintage_year: new Date().getFullYear(),
-  target_size_usd: 0,
+  target_size_gbp: 0,
   status: 'Fundraising'
 });
 
 const resetForm = () => {
   form.name = '';
   form.vintage_year = new Date().getFullYear();
-  form.target_size_usd = 0;
+  form.target_size_gbp = 0;
   form.status = 'Fundraising';
   error.value = '';
 };
@@ -129,7 +129,7 @@ const handleSubmit = async () => {
     return;
   }
 
-  if (!form.target_size_usd || form.target_size_usd <= 0) {
+  if (!form.target_size_gbp || form.target_size_gbp <= 0) {
     error.value = 'Target size must be greater than 0';
     return;
   }

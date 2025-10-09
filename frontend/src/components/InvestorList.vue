@@ -1,10 +1,8 @@
 <template>
-  <div class="space-y-4">
+  <div class="bg-white rounded-lg shadow-md p-6">
     <!-- Header -->
-    <div class="flex justify-between items-center">
-      <h3 class="text-lg font-semibold text-gray-900">
-        Investors ({{ investors.length }})
-      </h3>
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-semibold text-gray-800">Investors ({{ investors.length }})</h2>
       <button
         @click="refreshList"
         :disabled="isLoading"
@@ -15,13 +13,13 @@
     </div>
 
     <!-- Loading state -->
-    <div v-if="isLoading" class="text-center py-8">
+    <div v-if="isLoading" class="text-center py-8 mt-6">
       <div class="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
       <p class="mt-2 text-gray-600">Loading investors...</p>
     </div>
 
     <!-- Empty state -->
-    <div v-else-if="investors.length === 0" class="text-center py-12 bg-gray-50 rounded-lg">
+    <div v-else-if="investors.length === 0" class="text-center py-12 bg-gray-50 rounded-lg mt-6">
       <div class="text-gray-400 mb-4">
         <svg class="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM9 9a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -32,7 +30,7 @@
     </div>
 
     <!-- Investors grid -->
-    <div v-else class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div v-else class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mt-6">
       <div
         v-for="investor in investors"
         :key="investor.id"
@@ -109,7 +107,7 @@
     </div>
 
     <!-- Error message -->
-    <div v-if="errorMessage" class="p-4 bg-red-50 border border-red-200 rounded-md">
+    <div v-if="errorMessage" class="p-4 bg-red-50 border border-red-200 rounded-md mt-6">
       <p class="text-sm text-red-600">{{ errorMessage }}</p>
     </div>
 
@@ -125,7 +123,8 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
-import { investorService, type Investor } from '../services/investorService';
+import { investorService } from '../services/investorService';
+import type { Investor } from '../types/investor';
 
 // Emits
 const emit = defineEmits<{

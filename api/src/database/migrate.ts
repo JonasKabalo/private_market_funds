@@ -13,7 +13,7 @@ export const createTables = async (): Promise<void> => {
         id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
         name VARCHAR(255) NOT NULL,
         vintage_year INTEGER NOT NULL,
-        target_size_usd DECIMAL(15,2) NOT NULL,
+        target_size_gbp DECIMAL(15,2) NOT NULL,
         status VARCHAR(50) NOT NULL CHECK (status IN ('Fundraising', 'Investing', 'Closed')),
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );

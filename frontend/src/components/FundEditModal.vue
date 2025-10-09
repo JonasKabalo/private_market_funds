@@ -74,20 +74,20 @@
               />
             </div>
 
-            <!-- Target Size USD -->
+            <!-- Target Size GBP -->
             <div>
-              <label for="edit-target_size_usd" class="block text-sm font-medium text-gray-700 mb-1">
-                Target Size (USD) *
+              <label for="edit-target_size_gbp" class="block text-sm font-medium text-gray-700 mb-1">
+                Target Size (GBP) *
               </label>
               <input
-                id="edit-target_size_usd"
-                v-model.number="form.target_size_usd"
+                id="edit-target_size_gbp"
+                v-model.number="form.target_size_gbp"
                 type="number"
-                min="1"
-                step="1"
+                step="0.01"
+                min="0"
                 required
-                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                placeholder="100000000"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                placeholder="Enter target size"
               />
             </div>
 
@@ -165,12 +165,12 @@ const successMessage = ref('');
 const form = reactive<{
   name: string;
   vintage_year: number;
-  target_size_usd: number;
+  target_size_gbp: number;
   status: 'Fundraising' | 'Investing' | 'Closed';
 }>({
   name: '',
   vintage_year: new Date().getFullYear(),
-  target_size_usd: 0,
+  target_size_gbp: 0,
   status: 'Fundraising'
 });
 
@@ -183,7 +183,7 @@ const hasChanges = computed(() => {
   return (
     form.name !== originalForm.value.name ||
     form.vintage_year !== originalForm.value.vintage_year ||
-    form.target_size_usd !== originalForm.value.target_size_usd ||
+    form.target_size_gbp !== originalForm.value.target_size_gbp ||
     form.status !== originalForm.value.status
   );
 });
@@ -195,14 +195,14 @@ watch(
     if (newFund) {
       form.name = newFund.name;
       form.vintage_year = newFund.vintage_year;
-      form.target_size_usd = newFund.target_size_usd;
+      form.target_size_gbp = newFund.target_size_gbp;
       form.status = newFund.status;
       
       // Store original values
       originalForm.value = {
         name: newFund.name,
         vintage_year: newFund.vintage_year,
-        target_size_usd: newFund.target_size_usd,
+        target_size_gbp: newFund.target_size_gbp,
         status: newFund.status
       };
       
@@ -250,7 +250,7 @@ const handleSubmit = async () => {
     return;
   }
 
-  if (!form.target_size_usd || form.target_size_usd <= 0) {
+  if (!form.target_size_gbp || form.target_size_gbp <= 0) {
     error.value = 'Target size must be greater than 0';
     return;
   }
@@ -276,8 +276,8 @@ const handleSubmit = async () => {
     if (form.vintage_year !== originalForm.value?.vintage_year) {
       updates.vintage_year = form.vintage_year;
     }
-    if (form.target_size_usd !== originalForm.value?.target_size_usd) {
-      updates.target_size_usd = form.target_size_usd;
+    if (form.target_size_gbp !== originalForm.value?.target_size_gbp) {
+      updates.target_size_gbp = form.target_size_gbp;
     }
     if (form.status !== originalForm.value?.status) {
       updates.status = form.status;
@@ -289,7 +289,7 @@ const handleSubmit = async () => {
     originalForm.value = {
       name: updatedFund.name,
       vintage_year: updatedFund.vintage_year,
-      target_size_usd: updatedFund.target_size_usd,
+      target_size_gbp: updatedFund.target_size_gbp,
       status: updatedFund.status
     };
 

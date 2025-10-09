@@ -65,7 +65,7 @@
 
           <div class="flex items-center text-sm">
             <span class="text-gray-500">Target Size:</span>
-            <span class="ml-1 font-medium">{{ formatCurrency(fund.target_size_usd) }}</span>
+            <span class="ml-1 font-medium">{{ formatCurrency(fund.target_size_gbp) }}</span>
           </div>
 
           <div v-if="fund.created_at" class="flex items-center text-sm">
@@ -129,9 +129,9 @@ const loading = ref(false);
 const error = ref('');
 
 const formatCurrency = (amount: number): string => {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-GB', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'GBP',
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(amount);

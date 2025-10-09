@@ -76,7 +76,7 @@
         </div>
         <div>
           <span class="text-gray-600">Target Size:</span>
-          <span class="ml-1 font-medium">{{ formatCurrency(foundFund.target_size_usd) }}</span>
+          <span class="ml-1 font-medium">{{ formatCurrency(foundFund.target_size_gbp) }}</span>
         </div>
         <div class="md:col-span-2">
           <span class="text-gray-600">ID:</span>
@@ -125,9 +125,9 @@ const error = ref('');
 const foundFund = ref<Fund | null>(null);
 
 const formatCurrency = (amount: number): string => {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-GB', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'GBP',
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(amount);

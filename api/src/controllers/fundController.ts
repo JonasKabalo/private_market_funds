@@ -77,7 +77,7 @@ export class FundController {
       const {
         name,
         vintage_year,
-        target_size_usd,
+        target_size_gbp,
         status
       }: CreateFundRequest = req.body;
 
@@ -100,7 +100,7 @@ export class FundController {
         return;
       }
 
-      if (!target_size_usd || target_size_usd <= 0) {
+      if (!target_size_gbp || target_size_gbp <= 0) {
         const response: ApiResponse<null> = {
           success: false,
           error: 'Target size must be greater than 0'
@@ -119,10 +119,10 @@ export class FundController {
       }
 
       const result = await pool.query(
-        `INSERT INTO funds (name, vintage_year, target_size_usd, status)
+        `INSERT INTO funds (name, vintage_year, target_size_gbp, status)
          VALUES ($1, $2, $3, $4)
          RETURNING *`,
-        [name, vintage_year, target_size_usd, status]
+        [name, vintage_year, target_size_gbp, status]
       );
 
       const response: ApiResponse<Fund> = {
@@ -149,7 +149,7 @@ export class FundController {
       const {
         name,
         vintage_year,
-        target_size_usd,
+        target_size_gbp,
         status
       }: UpdateFundRequest = req.body;
 
@@ -195,8 +195,8 @@ export class FundController {
         values.push(vintage_year);
       }
 
-      if (target_size_usd !== undefined) {
-        if (target_size_usd <= 0) {
+      if (target_size_gbp !== undefined) {
+        if (target_size_gbp <= 0) {
           const response: ApiResponse<null> = {
             success: false,
             error: 'Target size must be greater than 0'
@@ -204,8 +204,8 @@ export class FundController {
           res.status(400).json(response);
           return;
         }
-        updates.push(`target_size_usd = $${paramCount++}`);
-        values.push(target_size_usd);
+        updates.push(`target_size_gbp = $${paramCount++}`);
+        values.push(target_size_gbp);
       }
 
       if (status !== undefined) {

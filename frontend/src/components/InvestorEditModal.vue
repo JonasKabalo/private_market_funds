@@ -110,7 +110,8 @@
 
 <script setup lang="ts">
 import { ref, reactive, watch } from 'vue';
-import { investorService, type Investor, type CreateInvestorRequest } from '../services/investorService';
+import { investorService } from '../services/investorService';
+import type { Investor, CreateInvestorRequest } from '../types/investor';
 
 // Props
 interface Props {
