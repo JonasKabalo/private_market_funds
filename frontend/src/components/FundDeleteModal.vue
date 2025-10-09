@@ -2,7 +2,10 @@
   <!-- Modal Backdrop -->
   <div
     v-if="isOpen"
-    class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50"
+    class="fixed inset-0 bg-black bg-opacity-50 flex items-center juconst formatCurrency = (amount: number): string => {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',y-center p-4 z-50"
     @click.self="closeModal"
   >
     <!-- Modal Content -->
@@ -40,7 +43,7 @@
             <div class="space-y-1">
               <div><strong>Name:</strong> {{ fund.name }}</div>
               <div><strong>Vintage Year:</strong> {{ fund.vintage_year }}</div>
-              <div><strong>Target Size:</strong> {{ formatCurrency(fund.target_size_gbp) }}</div>
+              <div><strong>Target Size:</strong> {{ formatCurrency(fund.target_size_usd) }}</div>
               <div><strong>Status:</strong> 
                 <span 
                   :class="getStatusBadgeClass(fund.status)"
@@ -129,9 +132,9 @@ watch(
 );
 
 const formatCurrency = (amount: number) => {
-  return new Intl.NumberFormat('en-GB', {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'GBP',
+    currency: 'USD',
   }).format(amount);
 };
 

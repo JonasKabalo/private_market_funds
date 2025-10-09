@@ -54,6 +54,17 @@
           >
             Investors
           </button>
+          <button
+            @click="activeTab = 'investments'"
+            :class="[
+              'py-2 px-1 border-b-2 font-medium text-sm',
+              activeTab === 'investments'
+                ? 'border-blue-500 text-blue-600'
+                : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+            ]"
+          >
+            Investments
+          </button>
         </nav>
       </div>
 
@@ -94,6 +105,11 @@
           @edit-investor="handleEditInvestor"
           @delete-investor="handleDeleteInvestor"
         />
+      </div>
+
+      <!-- Investments Tab Content -->
+      <div v-if="activeTab === 'investments'">
+        <Investments />
       </div>
     </main>
 
@@ -174,6 +190,7 @@ import InvestorList from './components/InvestorList.vue';
 import InvestorLookup from './components/InvestorLookup.vue';
 import InvestorEditModal from './components/InvestorEditModal.vue';
 import InvestorDeleteModal from './components/InvestorDeleteModal.vue';
+import Investments from './views/Investments.vue';
 import type { Fund } from './types/fund';
 import type { Investor } from './types/investor';
 
@@ -182,7 +199,7 @@ const investorListRef = ref<InstanceType<typeof InvestorList>>();
 const apiStatus = ref<'connected' | 'disconnected'>('disconnected');
 
 // Navigation state
-const activeTab = ref<'funds' | 'investors'>('funds');
+const activeTab = ref<'funds' | 'investors' | 'investments'>('funds');
 
 // Fund modal states
 const isEditModalOpen = ref(false);

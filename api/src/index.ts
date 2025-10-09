@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import fundRoutes from './routes/fundRoutes';
 import investorRoutes from './routes/investorRoutes';
+import investmentRoutes from './routes/investmentRoutes';
 import { createTables } from './database/migrate';
 
 // Load environment variables
@@ -33,7 +34,9 @@ app.get('/health', (req, res) => {
 
 // API routes
 app.use('/api/funds', fundRoutes);
+app.use('/api/funds', investmentRoutes); // Investment routes are nested under funds
 app.use('/api/investors', investorRoutes);
+app.use('/api', investmentRoutes); // Also expose general investment endpoints
 
 // 404 handler
 app.use('*', (req, res) => {
@@ -76,6 +79,13 @@ const startServer = async () => {
       console.log(`   POST   http://localhost:${PORT}/api/investors`);
       console.log(`   PUT    http://localhost:${PORT}/api/investors/:id`);
       console.log(`   DELETE http://localhost:${PORT}/api/investors/:id`);
+      console.log(`   Investments:`);
+      console.log(`   GET    http://localhost:${PORT}/api/funds/:fund_id/investments`);
+      console.log(`   GET    http://localhost:${PORT}/api/investments`);
+      console.log(`   GET    http://localhost:${PORT}/api/investments/:investment_id`);
+      console.log(`   POST   http://localhost:${PORT}/api/funds/:fund_id/investments`);
+      console.log(`   PUT    http://localhost:${PORT}/api/investments/:investment_id`);
+      console.log(`   DELETE http://localhost:${PORT}/api/investments/:investment_id`);
       console.log(`💊 Health check: http://localhost:${PORT}/health`);
     });
   } catch (error) {

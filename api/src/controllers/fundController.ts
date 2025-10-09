@@ -77,7 +77,7 @@ export class FundController {
       const {
         name,
         vintage_year,
-        target_size_gbp,
+        target_size_usd,
         status
       }: CreateFundRequest = req.body;
 
@@ -100,16 +100,16 @@ export class FundController {
         return;
       }
 
-      if (!target_size_gbp || target_size_gbp <= 0) {
+      if (!target_size_usd || target_size_usd <= 0) {
         const response: ApiResponse<null> = {
           success: false,
-          error: 'Target size must be greater than 0'
+          error: 'Target size must be a positive number'
         };
         res.status(400).json(response);
         return;
       }
 
-      if (!status || !['Fundraising', 'Investing', 'Closed'].includes(status)) {
+      if (!['Fundraising', 'Investing', 'Closed'].includes(status)) {
         const response: ApiResponse<null> = {
           success: false,
           error: 'Status must be Fundraising, Investing, or Closed'
@@ -118,11 +118,12 @@ export class FundController {
         return;
       }
 
+      // Insert new fund
       const result = await pool.query(
-        `INSERT INTO funds (name, vintage_year, target_size_gbp, status)
+        `INSERT INTO funds (name, vintage_year, target_size_usd, status)
          VALUES ($1, $2, $3, $4)
          RETURNING *`,
-        [name, vintage_year, target_size_gbp, status]
+        [name, vintage_year, target_size_usd, status]
       );
 
       const response: ApiResponse<Fund> = {
@@ -149,7 +150,7 @@ export class FundController {
       const {
         name,
         vintage_year,
-        target_size_gbp,
+        target_size_usd,
         status
       }: UpdateFundRequest = req.body;
 
@@ -195,8 +196,8 @@ export class FundController {
         values.push(vintage_year);
       }
 
-      if (target_size_gbp !== undefined) {
-        if (target_size_gbp <= 0) {
+      if (target_size_usd !== undefined) {
+        if (target_size_usd <= 0) {
           const response: ApiResponse<null> = {
             success: false,
             error: 'Target size must be greater than 0'
@@ -204,8 +205,8 @@ export class FundController {
           res.status(400).json(response);
           return;
         }
-        updates.push(`target_size_gbp = $${paramCount++}`);
-        values.push(target_size_gbp);
+        updates.push(`target_size_usd = $${paramCount++}`);
+        values.push(target_size_usd);
       }
 
       if (status !== undefined) {

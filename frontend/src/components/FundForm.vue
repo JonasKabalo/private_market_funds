@@ -1,6 +1,19 @@
 <template>
   <div class="bg-white rounded-lg shadow-md p-6 mb-6">
-    <h2 class="text-xl font-semibold text-gray-800 mb-4">Add New Fund</h2>
+    <h2 class="text-xl font-semibold teconst form = reactive<CreateFundRequest>({
+  name: '',
+  vintage_year: new Date().getFullYear(),
+  target_size_usd: 0,
+  status: 'Fundraising'
+});
+
+const resetForm = () => {
+  form.name = '';
+  form.vintage_year = new Date().getFullYear();
+  form.target_size_usd = 0;
+  form.status = 'Fundraising';
+  error.value = '';
+};-4">Add New Fund</h2>
     
     <form @submit.prevent="handleSubmit" class="space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -38,12 +51,12 @@
 
         <!-- Target Size USD -->
         <div>
-          <label for="target_size_gbp" class="block text-sm font-medium text-gray-700 mb-1">
-            Target Size (GBP) *
+          <label for="target_size_usd" class="block text-sm font-medium text-gray-700 mb-1">
+            Target Size (USD) *
           </label>
           <input
-            id="target_size_gbp"
-            v-model.number="form.target_size_gbp"
+            id="target_size_usd"
+            v-model.number="form.target_size_usd"
             type="number"
             min="1"
             step="1"
@@ -81,7 +94,7 @@
       <div class="flex justify-end">
         <button
           type="submit"
-          :disabled="loading || !form.name || !form.vintage_year || !form.target_size_gbp || !form.status"
+          :disabled="loading || !form.name || !form.vintage_year || !form.target_size_usd || !form.status"
           class="px-6 py-2 bg-primary-600 text-white font-medium rounded-md hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           <span v-if="loading">Creating...</span>
@@ -106,14 +119,14 @@ const error = ref('');
 const form = reactive<CreateFundRequest>({
   name: '',
   vintage_year: new Date().getFullYear(),
-  target_size_gbp: 0,
+  target_size_usd: 0,
   status: 'Fundraising'
 });
 
 const resetForm = () => {
   form.name = '';
   form.vintage_year = new Date().getFullYear();
-  form.target_size_gbp = 0;
+  form.target_size_usd = 0;
   form.status = 'Fundraising';
   error.value = '';
 };
@@ -129,7 +142,7 @@ const handleSubmit = async () => {
     return;
   }
 
-  if (!form.target_size_gbp || form.target_size_gbp <= 0) {
+  if (!form.target_size_usd || form.target_size_usd <= 0) {
     error.value = 'Target size must be greater than 0';
     return;
   }
