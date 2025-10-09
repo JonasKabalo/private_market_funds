@@ -3,6 +3,7 @@ import pool from '../database/connection';
 import { Investment, CreateInvestmentRequest, UpdateInvestmentRequest, ApiResponse } from '../types/investment';
 
 export class InvestmentController {
+
   // Get all investments for a specific fund
   static async getInvestmentsByFund(req: Request, res: Response): Promise<void> {
     try {
@@ -32,7 +33,12 @@ export class InvestmentController {
       
       const result = await pool.query(`
         SELECT 
-          i.*,
+          i.id,
+          i.investor_id,
+          i.fund_id,
+          i.amount_usd,
+          TO_CHAR(i.investment_date, 'YYYY-MM-DD') as investment_date,
+          i.created_at,
           inv.name as investor_name,
           inv.email as investor_email,
           f.name as fund_name
@@ -65,7 +71,12 @@ export class InvestmentController {
     try {
       const result = await pool.query(`
         SELECT 
-          i.*,
+          i.id,
+          i.investor_id,
+          i.fund_id,
+          i.amount_usd,
+          TO_CHAR(i.investment_date, 'YYYY-MM-DD') as investment_date,
+          i.created_at,
           inv.name as investor_name,
           inv.email as investor_email,
           f.name as fund_name
@@ -110,7 +121,12 @@ export class InvestmentController {
       
       const result = await pool.query(`
         SELECT 
-          i.*,
+          i.id,
+          i.investor_id,
+          i.fund_id,
+          i.amount_usd,
+          TO_CHAR(i.investment_date, 'YYYY-MM-DD') as investment_date,
+          i.created_at,
           inv.name as investor_name,
           inv.email as investor_email,
           f.name as fund_name
@@ -217,7 +233,9 @@ export class InvestmentController {
       }
       
       const result = await pool.query(
-        'INSERT INTO investments (investor_id, fund_id, amount_usd, investment_date) VALUES ($1, $2, $3, $4) RETURNING *',
+        `INSERT INTO investments (investor_id, fund_id, amount_usd, investment_date)
+         VALUES ($1, $2, $3, $4)
+         RETURNING id, investor_id, fund_id, amount_usd, TO_CHAR(investment_date, 'YYYY-MM-DD') as investment_date, created_at`,
         [investor_id, fund_id, amount_usd, investment_date]
       );
       
@@ -333,7 +351,7 @@ export class InvestmentController {
       }
       
       values.push(investment_id);
-      const query = `UPDATE investments SET ${updates.join(', ')} WHERE id = $${paramCount} RETURNING *`;
+  const query = `UPDATE investments SET ${updates.join(', ')} WHERE id = $${paramCount} RETURNING id, investor_id, fund_id, amount_usd, TO_CHAR(investment_date, 'YYYY-MM-DD') as investment_date, created_at`;
       
       const result = await pool.query(query, values);
       
@@ -380,7 +398,8 @@ export class InvestmentController {
       }
       
       const result = await pool.query(
-        'DELETE FROM investments WHERE id = $1 RETURNING *',
+        `DELETE FROM investments WHERE id = $1 
+         RETURNING id, investor_id, fund_id, amount_usd, TO_CHAR(investment_date, 'YYYY-MM-DD') as investment_date, created_at`,
         [investment_id]
       );
       

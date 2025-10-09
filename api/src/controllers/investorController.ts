@@ -124,7 +124,9 @@ export class InvestorController {
       
       res.status(201).json(response);
     } catch (error: any) {
-      console.error('Error creating investor:', error);
+      if (process.env.NODE_ENV !== 'test') {
+        console.error('Error creating investor:', error);
+      }
       
       // Handle unique constraint violation for email
       if (error.code === '23505' && error.constraint === 'investors_email_key') {

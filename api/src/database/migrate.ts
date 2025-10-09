@@ -49,7 +49,9 @@ export const createTables = async (): Promise<void> => {
       CREATE INDEX IF NOT EXISTS idx_investments_date ON investments(investment_date);
     `);
     
-    console.log('Tables created successfully');
+    if (process.env.NODE_ENV !== 'test') {
+      console.log('Tables created successfully');
+    }
   } catch (error) {
     console.error('Error creating tables:', error);
     throw error;
