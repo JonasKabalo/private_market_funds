@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { FundController } from '../controllers/fundController';
+import { AnalyticsController } from '../controllers/analyticsController';
 
 const router = Router();
 
@@ -8,6 +9,9 @@ router.get('/', FundController.getAllFunds);
 
 // GET /api/funds/:id - Get a fund by ID
 router.get('/:id', FundController.getFundById);
+
+// GET /api/funds/:fund_id/analytics - Get fund analytics
+router.get('/:fund_id/analytics', AnalyticsController.getFundAnalytics);
 
 // POST /api/funds - Create a new fund
 router.post('/', FundController.createFund);
